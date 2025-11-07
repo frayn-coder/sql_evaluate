@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能问答评测面板</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-icon">🧠</span>
+          <div>
+            <p class="brand-title">智能评测平台</p>
+            <p class="brand-subtitle">SQL 问答效果监测</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-button">操作手册</button>
+          <button class="primary-button">立即评测</button>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <aside class="sidebar">
+          <div class="sidebar-section">
+            <div class="section-header">
+              <h2 class="section-title">会话记录</h2>
+              <button class="ghost-link">新建会话</button>
+            </div>
+            <div class="search-box">
+              <input type="text" placeholder="搜索会话或主题" aria-label="搜索会话" />
+              <span class="search-icon">🔍</span>
+            </div>
+          </div>
+          <div class="sidebar-list">
+            <div class="list-group">
+              <div class="list-group-header">今日</div>
+              <button class="list-item active" data-thread="thread-1">
+                <span class="list-title">数据库权限问题排查</span>
+                <span class="list-meta">10:21</span>
+              </button>
+              <button class="list-item" data-thread="thread-2">
+                <span class="list-title">产品 SQL 语句调优</span>
+                <span class="list-meta">09:14</span>
+              </button>
+            </div>
+            <div class="list-group">
+              <div class="list-group-header">昨日</div>
+              <button class="list-item" data-thread="thread-3">
+                <span class="list-title">BI 报表构建</span>
+                <span class="list-meta">18:42</span>
+              </button>
+              <button class="list-item" data-thread="thread-4">
+                <span class="list-title">订单分析问答</span>
+                <span class="list-meta">16:04</span>
+              </button>
+            </div>
+            <div class="list-group">
+              <div class="list-group-header">更早</div>
+              <button class="list-item" data-thread="thread-5">
+                <span class="list-title">SQL 训练语料回顾</span>
+                <span class="list-meta">周一</span>
+              </button>
+              <button class="list-item" data-thread="thread-6">
+                <span class="list-title">常见问题收集</span>
+                <span class="list-meta">上周五</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <h1>权限问题排查 · Demo</h1>
+              <p class="chat-meta">知识库：DWD 仓 / 标签：权限、账号锁定</p>
+            </div>
+            <div class="chat-header-actions">
+              <button class="ghost-button">导出记录</button>
+              <button class="ghost-button">添加标签</button>
+            </div>
+          </div>
+
+          <div class="chat-summary">
+            <div class="summary-card">
+              <p class="summary-label">选择模型</p>
+              <div class="summary-content">
+                <span>GPT-4o</span>
+                <span class="badge success">在线</span>
+              </div>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">语料包</p>
+              <div class="summary-content">
+                <span>产品权限场景 · v3</span>
+                <span class="badge neutral">23 条</span>
+              </div>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">评测设置</p>
+              <div class="summary-content">
+                <span>自动推送 & 智能打分</span>
+                <span class="badge warning">实验中</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-content">
+            <div class="message assistant">
+              <div class="avatar">🤖</div>
+              <div class="bubble">
+                <header class="bubble-header">
+                  <span class="role">智能客服</span>
+                  <span class="timestamp">10:21</span>
+                </header>
+                <p>
+                  您好，针对「数据库账号被锁定」的问题，我需要确认：
+                </p>
+                <ul>
+                  <li>账号所属租户与业务线；</li>
+                  <li>最近是否有密码输错或权限变更；</li>
+                  <li>是否有批量脚本触发安全策略。</li>
+                </ul>
+                <p>
+                  请提供以上信息，我将进一步给出 SQL 诊断建议。
+                </p>
+              </div>
+            </div>
+            <div class="message user">
+              <div class="avatar">👩🏻‍💻</div>
+              <div class="bubble">
+                <header class="bubble-header">
+                  <span class="role">产品经理</span>
+                  <span class="timestamp">10:23</span>
+                </header>
+                <p>
+                  这是在 Demo 环境发生的，租户是 TDPC-03，昨晚 DBA 有手动调过权限，今天脚本跑的时候就报错。
+                </p>
+              </div>
+            </div>
+            <div class="message assistant">
+              <div class="avatar">🤖</div>
+              <div class="bubble highlighted">
+                <header class="bubble-header">
+                  <span class="role">智能客服</span>
+                  <span class="timestamp">10:24</span>
+                  <span class="tag">命中知识</span>
+                </header>
+                <p>
+                  已定位到相关语料：
+                </p>
+                <blockquote>
+                  <p>
+                    若 TDPC 租户在权限调整后出现账号锁定，可执行
+                    <code>ALTER ROLE RESET LOGIN</code> 并重置密码后重新授权。
+                  </p>
+                </blockquote>
+                <p>
+                  是否需要我生成修复脚本并推送评测？
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-footer">
+            <div class="quick-actions">
+              <button class="tag-button">@DBA 团队</button>
+              <button class="tag-button">生成修复脚本</button>
+              <button class="tag-button">同步知识库</button>
+            </div>
+            <div class="input-area">
+              <input type="text" placeholder="输入回复内容，按 Enter 发送" />
+              <button class="primary-button">发送</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="insight-panel">
+          <div class="insight-header">
+            <div>
+              <h2>评测结果</h2>
+              <p class="insight-meta">最新更新于 2024-06-18 09:45:13</p>
+            </div>
+            <button class="primary-button">发起评测</button>
+          </div>
+
+          <div class="insight-tabs" role="tablist">
+            <button class="tab-button active" role="tab" aria-selected="true" data-tab="overview">整体</button>
+            <button class="tab-button" role="tab" aria-selected="false" data-tab="knowledge">知识命中</button>
+            <button class="tab-button" role="tab" aria-selected="false" data-tab="accuracy">准确率</button>
+            <button class="tab-button" role="tab" aria-selected="false" data-tab="experience">交互体验</button>
+            <button class="tab-button" role="tab" aria-selected="false" data-tab="logs">执行日志</button>
+          </div>
+
+          <div class="insight-summary">
+            <div class="stat-card">
+              <p class="stat-label">覆盖语料</p>
+              <p class="stat-value">46/50</p>
+              <p class="stat-desc">知识命中率 92%</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">准确率</p>
+              <p class="stat-value">87%</p>
+              <p class="stat-desc">较上周 +5%</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">平均响应时长</p>
+              <p class="stat-value">1.4s</p>
+              <p class="stat-desc">P95 2.6s</p>
+            </div>
+          </div>
+
+          <section class="insight-body" aria-live="polite">
+            <article class="evaluation-card" data-tab-target="overview">
+              <div class="evaluation-header">
+                <div>
+                  <h3>重点关注</h3>
+                  <p class="evaluation-meta">共 5 条待处理项</p>
+                </div>
+                <button class="ghost-button">导出报告</button>
+              </div>
+              <ul class="todo-list">
+                <li>
+                  <div>
+                    <p class="todo-title">TDPC-03 语料需要补充多租户场景</p>
+                    <p class="todo-desc">建议补录跨租户授权案例，增强鲁棒性</p>
+                  </div>
+                  <span class="badge warning">高</span>
+                </li>
+                <li>
+                  <div>
+                    <p class="todo-title">知识推送滞后 8 小时</p>
+                    <p class="todo-desc">建议开启实时同步或手动触发</p>
+                  </div>
+                  <span class="badge danger">紧急</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="evaluation-card hidden" data-tab-target="knowledge">
+              <div class="evaluation-header">
+                <div>
+                  <h3>知识命中详情</h3>
+                  <p class="evaluation-meta">按语料包统计</p>
+                </div>
+                <button class="ghost-button">下载明细</button>
+              </div>
+              <table class="insight-table">
+                <thead>
+                  <tr>
+                    <th>语料包</th>
+                    <th>问题数</th>
+                    <th>命中率</th>
+                    <th>触发建议</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>产品权限场景 · v3</td>
+                    <td>18</td>
+                    <td>94%</td>
+                    <td>补充跨租户案例</td>
+                  </tr>
+                  <tr>
+                    <td>账号锁定快速处理</td>
+                    <td>12</td>
+                    <td>88%</td>
+                    <td>完善操作指引</td>
+                  </tr>
+                  <tr>
+                    <td>工单诊断标准流程</td>
+                    <td>20</td>
+                    <td>90%</td>
+                    <td>--</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="evaluation-card hidden" data-tab-target="accuracy">
+              <div class="evaluation-header">
+                <div>
+                  <h3>答案准确率趋势</h3>
+                  <p class="evaluation-meta">最近 7 日</p>
+                </div>
+                <button class="ghost-button">下载 CSV</button>
+              </div>
+              <div class="chart-placeholder">
+                <p>趋势图占位，可接入 ECharts / AntV 实时渲染</p>
+              </div>
+            </article>
+
+            <article class="evaluation-card hidden" data-tab-target="experience">
+              <div class="evaluation-header">
+                <div>
+                  <h3>交互体验得分</h3>
+                  <p class="evaluation-meta">由问卷反馈计算</p>
+                </div>
+                <button class="ghost-button">查看问卷</button>
+              </div>
+              <ul class="score-list">
+                <li>
+                  <span class="score-name">响应友好度</span>
+                  <span class="score-value">4.7</span>
+                </li>
+                <li>
+                  <span class="score-name">语义理解度</span>
+                  <span class="score-value">4.3</span>
+                </li>
+                <li>
+                  <span class="score-name">建议可执行性</span>
+                  <span class="score-value">4.5</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="evaluation-card hidden" data-tab-target="logs">
+              <div class="evaluation-header">
+                <div>
+                  <h3>执行日志</h3>
+                  <p class="evaluation-meta">最近 10 条</p>
+                </div>
+                <button class="ghost-button">查看全部</button>
+              </div>
+              <ul class="log-list">
+                <li>
+                  <span class="log-time">09:45:13</span>
+                  <span class="log-text">完成 TDPC-03 知识包自动评测</span>
+                </li>
+                <li>
+                  <span class="log-time">08:12:52</span>
+                  <span class="log-text">推送 3 条新语料至客服助手</span>
+                </li>
+                <li>
+                  <span class="log-time">昨天 23:02:11</span>
+                  <span class="log-text">模型评测任务 #2345 完成</span>
+                </li>
+              </ul>
+            </article>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
